@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { btnOutline, btnPrimary } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 import { OnboardingIntro, INTRO_KEY } from "@/components/aegisora/onboarding-intro";
+import { MfaInline } from "@/components/aegisora/mfa-inline";
 
 const STEP_KEYS = ["s0", "s1", "s2"];
 type PolicyDecision = "ALLOW" | "BLOCK" | "ESCALATE";
@@ -168,10 +169,7 @@ export function OnboardingFlow() {
               <div className="mt-6 rounded-xl border border-border bg-card p-4">
                 <p className="text-sm font-medium">{t("q.mfaTitle")}</p>
                 <p className="mt-1 text-sm text-muted-foreground">{t("q.mfaDesc")}</p>
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Link href="/dashboard/identity" target="_blank" rel="noreferrer" className={btnPrimary}>{t("q.mfaOpen")}</Link>
-                  <button type="button" onClick={() => void checkMfa()} disabled={busy} className={`${btnOutline} disabled:opacity-50`}>{busy ? t("q.checking") : t("q.mfaCheck")}</button>
-                </div>
+                <MfaInline onDone={() => void checkMfa()} />
               </div>
             ) : (
               <>

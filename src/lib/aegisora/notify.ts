@@ -17,7 +17,7 @@ function esc(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
-async function recipients(ws: string): Promise<string[]> {
+export async function recipients(ws: string): Promise<string[]> {
   const out = new Set<string>();
   try {
     const db = admin();
