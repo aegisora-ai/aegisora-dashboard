@@ -8,7 +8,7 @@ function shell(inner: string): string {
     '<!doctype html><html><body style="margin:0;padding:24px;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif">' +
     '<table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center">' +
     '<table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:12px;overflow:hidden">' +
-    '<tr><td style="background:#0b0b0f;padding:24px 32px"><img src="' + LOGO + '" alt="Aegisora" height="32" style="display:block;border:0;height:32px"></td></tr>' +
+    '<tr><td style="background:#0b0b0f;padding:24px 32px"><table cellpadding="0" cellspacing="0"><tr><td style="padding-right:12px"><img src="' + LOGO + '" alt="" width="36" height="36" style="display:block;border:0;border-radius:8px"></td><td style="font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:bold;letter-spacing:4px;color:#ffffff">AEGISORA</td></tr></table></td></tr>' +
     '<tr><td style="padding:32px;color:#111;font-size:15px;line-height:1.6">' + inner + "</td></tr>" +
     '<tr><td style="padding:16px 32px;background:#fafafa;color:#9aa0a6;font-size:12px">Aegisora &middot; aegisora.org</td></tr>' +
     "</table></td></tr></table></body></html>"
