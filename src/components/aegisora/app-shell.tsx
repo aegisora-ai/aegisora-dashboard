@@ -17,10 +17,12 @@ import { WelcomeTour } from "@/components/aegisora/welcome-tour";
 import { WorkspaceProvider, useWorkspace } from "@/components/aegisora/workspace-provider";
 import { usePendingApprovals } from "@/lib/aegisora/use-pending-approvals";
 import { createClient } from "@/lib/supabase/client";
+import { useIsAdmin } from "@/lib/aegisora/use-is-admin";
+import { BarChart3, MessageSquare } from "lucide-react";
 import { focusRing } from "@/lib/ui";
 import { cn } from "@/lib/utils";
 
-type Item = { label: string; href: string; icon: LucideIcon; badge?: boolean };
+type Item = { label: string; href: string; icon: LucideIcon; badge?: boolean; admin?: boolean };
 type Group = { title?: string; items: Item[] };
 
 const GROUPS: Group[] = [
@@ -60,8 +62,12 @@ const GROUPS: Group[] = [
     ],
   },
   {
-    title: "Billing",
-    items: [{ label: "Plan and billing", href: "/dashboard/billing", icon: CreditCard }],
+    title: "Account",
+    items: [
+      { label: "Plan and billing", href: "/dashboard/billing", icon: CreditCard },
+      { label: "Feedback", href: "/dashboard/feedback", icon: MessageSquare },
+      { label: "Insights", href: "/dashboard/insights", icon: BarChart3, admin: true },
+    ],
   },
 ];
 
@@ -77,9 +83,11 @@ function Brand({ onGo }: { onGo?: () => void }) {
 }
 
 function Nav({ pathname, pending, onGo }: { pathname: string; pending: number; onGo?: () => void }) {
+  const isAdmin = useIsAdmin();
+  const groups = GROUPS.map((g) => ({ ...g, items: g.items.filter((it) => !it.admin || isAdmin) })).filter((g) => g.items.length > 0);
   return (
     <nav aria-label="Main" className="aegc-nav">
-      {GROUPS.map((g, gi) => (
+      {groups.map((g, gi) => (
         <div key={gi} className="aegc-grp">
           {g.title ? <p className="aegc-grp__t">{g.title}</p> : null}
           {g.items.map((it) => {

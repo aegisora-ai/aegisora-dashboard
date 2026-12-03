@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { useIsAdmin } from "@/lib/aegisora/use-is-admin";
+import { BarChart3, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 type Item = { id: string; href: string; label: string; icon: LucideIcon };
@@ -33,14 +35,16 @@ const ITEMS: Item[] = [
   { id: "team", href: "/dashboard/team", label: "Team", icon: Users },
   { id: "billing", href: "/dashboard/billing", label: "Billing", icon: CreditCard },
   { id: "identity", href: "/dashboard/identity", label: "Identity", icon: ShieldCheck },
+  { id: "feedback", href: "/dashboard/feedback", label: "Feedback", icon: MessageSquare },
+  { id: "insights", href: "/dashboard/insights", label: "Insights", icon: BarChart3 },
 ];
 
 const GROUPS = [
   { title: "Overview", ids: ["overview"] },
   { title: "Monitor", ids: ["approvals", "activity", "incidents"] },
   { title: "Govern", ids: ["agents", "policies", "evidence"] },
-  { title: "Workspace", ids: ["api-keys", "webhooks", "team", "billing", "settings"] },
-  { title: "Advanced", ids: ["decisions", "traces", "audit", "identity"] },
+  { title: "Workspace", ids: ["api-keys", "webhooks", "team", "billing", "settings", "feedback"] },
+  { title: "Advanced", ids: ["decisions", "traces", "audit", "identity", "insights"] },
 ];
 
 const DEFAULTS: Prefs = {
@@ -69,6 +73,7 @@ function tap() {
 export function MobileNav() {
   const pathname = usePathname();
   const router = useRouter();
+  const isAdmin = useIsAdmin();
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
   const [sheet, setSheet] = useState<null | "more" | "customize">(null);
   const [counts, setCounts] = useState({ approvals: 0, incidents: 0 });
@@ -240,7 +245,7 @@ export function MobileNav() {
                   <section key={g.title}>
                     <h3 className="mb-2 text-xs font-medium text-muted-foreground">{g.title}</h3>
                     <ul className="grid grid-cols-2 gap-2">
-                      {g.ids.map((id) => byId(id)).filter((x): x is Item => !!x).map((it) => {
+                      {g.ids.map((id) => byId(id)).filter((x): x is Item => !!x && (x.id !== "insights" || isAdmin)).map((it) => {
                         const Icon = it.icon;
                         const n = badge(it.id);
                         return (

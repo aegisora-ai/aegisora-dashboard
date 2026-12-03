@@ -6,6 +6,7 @@ import { Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
 import { useWorkspace } from "@/lib/aegisora/use-workspace";
+import { useIsAdmin } from "@/lib/aegisora/use-is-admin";
 
 type Item = { label: string; hint?: string; href: string; group: string; keywords?: string };
 
@@ -26,6 +27,8 @@ const items: Item[] = [
   { label: "Billing", href: "/dashboard/billing", group: "Go to" },
   { label: "Workspace", href: "/dashboard/workspace", group: "Go to" },
   { label: "Settings", href: "/dashboard/settings", group: "Go to" },
+  { label: "Feedback", href: "/dashboard/feedback", group: "Go to" },
+  { label: "Insights", href: "/dashboard/insights", group: "Go to" },
 ];
 
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -35,6 +38,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const [idx, setIdx] = useState(0);
   const [prevOpen, setPrevOpen] = useState(open);
   const { ws } = useWorkspace();
+  const isAdmin = useIsAdmin();
   const wsId = ws?.id;
   const term = q.trim();
   const [live, setLive] = useState<{ q: string; items: Item[] }>({ q: "", items: [] });
@@ -80,10 +84,10 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
 
   const results = useMemo(() => {
     const s = q.trim().toLowerCase();
-    return [...items, ...liveItems]
+    return [...items, ...liveItems].filter((i) => isAdmin || i.href !== "/dashboard/insights")
       .filter((i) => !s || `${i.label} ${i.hint ?? ""} ${i.keywords ?? ""}`.toLowerCase().includes(s))
       .slice(0, 12);
-  }, [q, liveItems]);
+  }, [q, liveItems, isAdmin]);
 
   useEffect(() => {
     if (open) {
