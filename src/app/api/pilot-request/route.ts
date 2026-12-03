@@ -97,7 +97,7 @@ export async function POST(req: Request) {
   // Best-effort owner notification. The application is already saved above.
   try {
     const rk = process.env.RESEND_API_KEY;
-    const from = process.env.NOTIFY_FROM;
+    const from = process.env.NOTIFY_FROM || "Aegisora <pilot@send.aegisora.org>";
     if (!rk || !from) console.error("pilot-request: RESEND_API_KEY or NOTIFY_FROM missing, owner notification skipped");
     if (rk && from) {
       const safe = (s: string) => s.replace(/[\r\n]+/g, " ");

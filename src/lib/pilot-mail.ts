@@ -50,7 +50,7 @@ export function approvedMailHtml(name: string): string {
 
 export async function sendMail(o: { to: string; subject: string; text: string; html: string }): Promise<void> {
   const rk = process.env.RESEND_API_KEY;
-  const from = process.env.NOTIFY_FROM;
+  const from = process.env.NOTIFY_FROM || "Aegisora <pilot@send.aegisora.org>";
   if (!rk || !from) {
     console.error("pilot-mail: RESEND_API_KEY or NOTIFY_FROM missing");
     return;
