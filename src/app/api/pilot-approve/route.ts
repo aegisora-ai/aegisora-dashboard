@@ -1,4 +1,5 @@
 import { UUID_RE, esc, verify } from "../../../lib/pilot-approve";
+import { approvedMailHtml, sendMail, signupUrl } from "../../../lib/pilot-mail";
 
 export const runtime = "nodejs";
 
@@ -76,5 +77,15 @@ export async function POST(req: Request) {
   }
   const rows: unknown = await res.json();
   if (!Array.isArray(rows) || rows.length === 0) return page("Not found", "<p>Application not found.</p>", 404);
-  return page("Approved", "<p><b>" + esc(String(rows[0].company)) + "</b> is marked approved. Access is not granted automatically: set the workspace plan to pilot in Supabase and email the applicant.</p>");
+    try {
+    await sendMail({
+      to: String(rows[0].work_email),
+      subject: "Your Aegisora pilot is approved",
+      text: "Hi " + String(rows[0].full_name) + ",\n\nYour Aegisora pilot application is approved. Create your account with this email address: " + signupUrl() + "\n\nThe Aegisora team",
+      html: approvedMailHtml(String(rows[0].full_name)),
+    });
+  } catch (err) {
+    console.error("pilot-approve: applicant mail error", err);
+  }
+  return page("Approved", "<p><b>" + esc(String(rows[0].company)) + "</b> is approved and the applicant was emailed a sign-up link. After they sign up, set their workspace plan to pilot in Supabase.</p>");
 }

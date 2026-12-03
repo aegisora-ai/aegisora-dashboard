@@ -1,4 +1,5 @@
 import { approveUrl, esc, logFetch } from "../../../lib/pilot-approve";
+import { ownerMailHtml, receivedMailHtml, sendMail } from "../../../lib/pilot-mail";
 export const runtime = "nodejs";
 
 const WINDOW_MS = 60 * 60 * 1000;
@@ -111,13 +112,7 @@ export async function POST(req: Request) {
         ["Environment", row.environment ?? "-"],
         ["Goal", row.use_case],
       ];
-      const html =
-        '<div style="font-family:Arial,sans-serif;font-size:14px">' +
-        fields.map(([k, v]) => '<p style="margin:4px 0"><b>' + k + ":</b> " + esc(v) + "</p>").join("") +
-        (link
-          ? '<p style="margin:20px 0"><a href="' + link + '" style="background:#1a8cff;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:bold">Approve</a></p>'
-          : "") +
-        "</div>";
+      const html = ownerMailHtml(fields, link);
       await logFetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: "Bearer " + rk, "Content-Type": "application/json" },
@@ -143,6 +138,16 @@ export async function POST(req: Request) {
     }
   } catch (err) {
     console.error("pilot-request: notify error", err);
+  }
+  try {
+    await sendMail({
+      to: row.work_email,
+      subject: "We received your Aegisora pilot application",
+      text: "Hi " + row.full_name + ",\n\nThanks for applying to the Aegisora pilot. We will email you as soon as it is approved.\n\nThe Aegisora team",
+      html: receivedMailHtml(row.full_name),
+    });
+  } catch (err) {
+    console.error("pilot-request: applicant mail error", err);
   }
   return Response.json({ ok: true }, { status: 201 });
 }
