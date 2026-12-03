@@ -207,6 +207,7 @@ export function OnboardingFlow() {
             <div className="mt-5 space-y-3 text-sm">
               <Link href="/dashboard/api-keys" className="block underline underline-offset-4">{t("finish.key")}</Link>
               <Link href="/docs" className="block underline underline-offset-4">{t("finish.quickstart")}</Link>
+              <Link href="/dashboard/feedback" className="block underline underline-offset-4">Send feedback</Link>
               <p className="text-xs leading-5 text-muted-foreground">{t.rich("s4.note", { code: (chunks) => <code>{chunks}</code> })}</p>
             </div>
           </>

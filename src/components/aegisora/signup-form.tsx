@@ -28,6 +28,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
   const [last, setLast] = useState("");
   const [password, setPassword] = useState("");
   const [company, setCompany] = useState("");
+  const [useCase, setUseCase] = useState("");
   const [show, setShow] = useState(false);
   const [accepted, setAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -60,6 +61,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
             first_name: firstName,
             last_name: lastName,
             company: company.trim() || firstName + "'s workspace",
+            use_case: useCase.trim().slice(0, 500),
           },
         },
       });
@@ -75,14 +77,7 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
       setLoading(false);
     } catch (err) {
       const raw = err instanceof Error ? err.message : "";
-      if (/database error saving new user/i.test(raw)) {
-        const de = document.documentElement.lang === "de";
-        setError(de
-          ? "Aegisora ist derzeit nur für freigegebene Pilotnutzer geöffnet. Bitte bewirb dich über die Pilot-Seite."
-          : "Aegisora is currently open to approved pilot users only. Please apply on the pilot page.");
-      } else {
-        setError(raw || t("common.genericError"));
-      }
+      setError(raw || t("common.genericError"));
       setLoading(false);
     }
   }
@@ -158,6 +153,11 @@ export function SignupForm({ redirectTo }: { redirectTo: string }) {
         <div className="space-y-1.5">
           <Label htmlFor="company">{t("signup.companyLabel")} <span className="text-xs font-normal text-muted-foreground">{t("signup.optional")}</span></Label>
           <Input id="company" name="company" type="text" autoComplete="organization" value={company} onChange={(e) => setCompany(e.target.value)} />
+        </div>
+
+        <div className="space-y-1.5">
+          <Label htmlFor="usecase">What will you use Aegisora for? <span className="text-xs font-normal text-muted-foreground">(optional)</span></Label>
+          <Input id="usecase" name="usecase" type="text" maxLength={500} placeholder="e.g. approvals and audit trail for our AI agents" value={useCase} onChange={(e) => setUseCase(e.target.value)} />
         </div>
 
         <label className="flex items-start gap-3 text-sm leading-5">
