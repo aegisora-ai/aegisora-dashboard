@@ -278,7 +278,7 @@ function ColumnChart({ rows, w, h }: { rows: KV[]; w: number; h: number }) {
         return <rect key={r.k} x={L + i * slot + (slot - bw) / 2} y={T + ih - hh} width={bw} height={hh} style={{ fill: "var(--i-c1)" }} />;
       })}
       {rows.map((r, i) => (
-        <text key={"l" + r.k} x={L + i * slot + slot / 2} y={h - 5} textAnchor="middle" style={{ fill: "var(--i-mut)", fontSize: 8 }}>{r.k}</text>
+        (rows.length - 1 - i) % 5 === 0 ? <text key={"l" + r.k} x={L + i * slot + slot / 2} y={h - 5} textAnchor="middle" style={{ fill: "var(--i-mut)", fontSize: 8 }}>{r.k}</text> : null
       ))}
       {empty ? (
         <text x={w / 2} y={T + ih / 2 - 4} textAnchor="middle" style={{ fill: "var(--i-mut)", fontSize: 10 }}>No activity yet</text>
